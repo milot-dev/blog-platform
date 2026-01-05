@@ -1,0 +1,109 @@
+@model IEnumerable<BlogPlatform.DTOs.Reports.MostCommentedPostsDto>
+
+@{
+    ViewData["Title"] = "Most Commented Posts Report";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1>Most Commented Posts</h1>
+                <a asp-action="Reports" class="btn btn-secondary">Back to Reports</a>
+            </div>
+
+            @if (Model != null && Model.Any())
+            {
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Top 10 Most Commented Posts</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Rank</th>
+                                        <th>Post Title</th>
+                                        <th>Author</th>
+                                        <th>Category</th>
+                                        <th>Comments</th>
+                                        <th>Created</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        var rank = 1;
+                                    }
+                                    @foreach (var post in Model)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <span class="badge bg-primary fs-6">@rank</span>
+                                            </td>
+                                            <td>
+                                                <a asp-controller="Post" asp-action="Details" asp-route-id="@post.PostId" class="text-decoration-none">
+                                                    <strong>@post.PostTitle</strong>
+                                                </a>
+                                            </td>
+                                            <td>@post.AuthorName</td>
+                                            <td>@post.CategoryName</td>
+                                            <td>
+                                                <span class="badge bg-info">@post.CommentsCount</span>
+                                            </td>
+                                            <td>@post.CreatedAt.ToString("MMM dd, yyyy")</td>
+                                            <td>
+                                                <a asp-controller="Post" asp-action="Details" asp-route-id="@post.PostId" class="btn btn-sm btn-outline-primary">View Post</a>
+                                            </td>
+                                        </tr>
+                                        rank++;
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary Statistics -->
+                <div class="row mt-4">
+                    <div class="col-md-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title">Total Posts with Comments</h5>
+                                <h2 class="text-primary">@Model.Count(p => p.CommentsCount > 0)</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title">Total Comments</h5>
+                                <h2 class="text-success">@Model.Sum(p => p.CommentsCount)</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title">Average Comments per Post</h5>
+                                <h2 class="text-info">@Math.Round(Model.Average(p => p.CommentsCount), 1)</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="text-center">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">No commented posts found</h5>
+                            <p class="card-text">No posts with comments found to generate this report.</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,83 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <h1 class="mb-4">Admin Dashboard</h1>
+
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">Total Categories</h5>
+                            <h2 class="text-primary">@ViewBag.TotalCategories</h2>
+                            <a asp-action="Categories" class="btn btn-primary">Manage</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">Total Posts</h5>
+                            <h2 class="text-success">@ViewBag.TotalPosts</h2>
+                            <a asp-action="Posts" class="btn btn-success">Manage</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">Unapproved Comments</h5>
+                            <h2 class="text-warning">@ViewBag.UnapprovedComments</h2>
+                            <a asp-action="Comments" class="btn btn-warning">Review</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">Total Users</h5>
+                            <h2 class="text-info">@ViewBag.TotalUsers</h2>
+                            <a asp-action="Users" class="btn btn-info">Manage</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>Quick Actions</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-grid gap-2">
+                                <a asp-action="Categories" class="btn btn-outline-primary">Manage Categories</a>
+                                <a asp-action="Posts" class="btn btn-outline-success">Manage Posts</a>
+                                <a asp-action="Comments" class="btn btn-outline-warning">Moderate Comments</a>
+                                <a asp-action="Users" class="btn btn-outline-info">Manage Users</a>
+                                <a asp-action="Reports" class="btn btn-outline-secondary">View Reports</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>System Information</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Application:</strong> Blog Platform</p>
+                            <p><strong>Version:</strong> 1.0.0</p>
+                            <p><strong>Framework:</strong> ASP.NET Core MVC</p>
+                            <p><strong>Database:</strong> PostgreSQL</p>
+                            <p><strong>Authentication:</strong> ASP.NET Identity</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

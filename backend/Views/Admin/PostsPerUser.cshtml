@@ -1,0 +1,125 @@
+@model IEnumerable<BlogPlatform.DTOs.Reports.PostsPerUserDto>
+
+@{
+    ViewData["Title"] = "Posts per User Report";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1>Posts per User</h1>
+                <a asp-action="Reports" class="btn btn-secondary">Back to Reports</a>
+            </div>
+
+            @if (Model != null && Model.Any())
+            {
+                <div class="card">
+                    <div class="card-header">
+                        <h5>User Posting Statistics</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>User</th>
+                                        <th>Total Posts</th>
+                                        <th>Published Posts</th>
+                                        <th>Draft Posts</th>
+                                        <th>Publish Rate</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var user in Model)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <strong>@user.FullName</strong>
+                                                <br />
+                                                <small class="text-muted">@user.UserName</small>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-primary">@user.TotalPosts</span>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-success">@user.PublishedPosts</span>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-warning">@user.DraftPosts</span>
+                                            </td>
+                                            <td>
+                                                @if (user.TotalPosts > 0)
+                                                {
+                                                    var rate = (double)user.PublishedPosts / user.TotalPosts * 100;
+                                                    <div class="progress" style="width: 100px;">
+                                                        <div class="progress-bar bg-success" role="progressbar"
+                                                             style="width: @rate%"
+                                                             aria-valuenow="@rate" aria-valuemin="0" aria-valuemax="100">
+                                                            @Math.Round(rate, 1)%
+                                                        </div>
+                                                    </div>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">N/A</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary Statistics -->
+                <div class="row mt-4">
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title">Active Users</h5>
+                                <h2 class="text-primary">@Model.Count(u => u.TotalPosts > 0)</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title">Total Posts</h5>
+                                <h2 class="text-success">@Model.Sum(u => u.TotalPosts)</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title">Published Posts</h5>
+                                <h2 class="text-info">@Model.Sum(u => u.PublishedPosts)</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title">Draft Posts</h5>
+                                <h2 class="text-warning">@Model.Sum(u => u.DraftPosts)</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="text-center">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">No data available</h5>
+                            <p class="card-text">No users with posts found to generate this report.</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

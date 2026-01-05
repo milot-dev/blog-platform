@@ -1,0 +1,75 @@
+@{
+    ViewData["Title"] = "Reports & Analytics";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <h1 class="mb-4">Reports & Analytics</h1>
+
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h5>Content Reports</h5>
+                        </div>
+                        <div class="card-body">
+                            <p>Analyze content distribution and engagement across categories and posts.</p>
+                            <div class="d-grid gap-2">
+                                <a asp-action="PostsPerCategory" class="btn btn-outline-primary">Posts per Category</a>
+                                <a asp-action="PostsPerUser" class="btn btn-outline-primary">Posts per User</a>
+                                <a asp-action="MostCommentedPosts" class="btn btn-outline-primary">Most Commented Posts</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h5>Engagement Reports</h5>
+                        </div>
+                        <div class="card-body">
+                            <p>Track user engagement and comment activity over time.</p>
+                            <div class="d-grid gap-2">
+                                <a asp-action="CommentsByDateRange" asp-route-startDate="@DateTime.Today.AddDays(-30).ToString("yyyy-MM-dd")" asp-route-endDate="@DateTime.Today.ToString("yyyy-MM-dd")" class="btn btn-outline-success">Comments by Date (Last 30 Days)</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>Custom Date Range Report</h5>
+                        </div>
+                        <div class="card-body">
+                            <form asp-action="CommentsByDateRange" method="get" class="row g-3">
+                                <div class="col-md-4">
+                                    <label for="startDate" class="form-label">Start Date</label>
+                                    <input type="date" class="form-control" id="startDate" name="startDate"
+                                           value="@DateTime.Today.AddDays(-30).ToString("yyyy-MM-dd")" required />
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="endDate" class="form-label">End Date</label>
+                                    <input type="date" class="form-control" id="endDate" name="endDate"
+                                           value="@DateTime.Today.ToString("yyyy-MM-dd")" required />
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">&nbsp;</label>
+                                    <button type="submit" class="btn btn-primary w-100">Generate Report</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <a asp-action="Dashboard" class="btn btn-secondary">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</div>

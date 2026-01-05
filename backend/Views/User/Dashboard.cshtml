@@ -1,0 +1,110 @@
+@model BlogPlatform.Models.ApplicationUser
+@using System.Collections.Generic
+@using BlogPlatform.DTOs.Post
+@using BlogPlatform.DTOs.Comment
+
+@{
+    ViewData["Title"] = "My Dashboard";
+    var posts = ViewBag.Posts as IEnumerable<PostSummaryDto> ?? new List<PostSummaryDto>();
+    var comments = ViewBag.Comments as IEnumerable<CommentReadDto> ?? new List<CommentReadDto>();
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <h1 class="mb-4">My Dashboard</h1>
+
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">My Posts</h5>
+                            <h2 class="text-primary">@posts.Count()</h2>
+                            <a asp-action="MyPosts" class="btn btn-primary">View Posts</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">My Comments</h5>
+                            <h2 class="text-success">@comments.Count()</h2>
+                            <a asp-controller="Post" asp-action="Search" class="btn btn-success">View Comments</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">Quick Actions</h5>
+                            <a asp-controller="Post" asp-action="Create" class="btn btn-outline-primary d-block mb-2">Create New Post</a>
+                            <a asp-controller="Post" asp-action="Search" class="btn btn-outline-secondary d-block">Search Posts</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Posts -->
+            @if (posts.Any())
+            {
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>My Recent Posts</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-group list-group-flush">
+                            @foreach (var post in posts.Take(5))
+                            {
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">
+                                            <a asp-controller="Post" asp-action="Details" asp-route-id="@post.Id" class="text-decoration-none">
+                                                @post.Title
+                                            </a>
+                                            @if (!post.IsPublished)
+                                            {
+                                                <span class="badge bg-warning ms-2">Draft</span>
+                                            }
+                                        </h6>
+                                        <small class="text-muted">@post.CreatedAt.ToString("MMM dd, yyyy") • @post.CommentsCount comments</small>
+                                    </div>
+                                    <a asp-controller="Post" asp-action="Edit" asp-route-id="@post.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                                </div>
+                            }
+                        </div>
+                        @if (posts.Count() > 5)
+                        {
+                            <div class="card-body text-center">
+                                <a asp-action="MyPosts" class="btn btn-link">View All Posts</a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+
+            <!-- Recent Comments -->
+            @if (comments.Any())
+            {
+                <div class="card">
+                    <div class="card-header">
+                        <h5>My Recent Comments</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-group list-group-flush">
+                            @foreach (var comment in comments.Take(5))
+                            {
+                                <div class="list-group-item">
+                                    <p class="mb-1">@comment.Content</p>
+                                    <small class="text-muted">
+                                        On <a asp-controller="Post" asp-action="Details" asp-route-id="@comment.PostId" class="text-decoration-none">@comment.PostTitle</a>
+                                        • @comment.CreatedAt.ToString("MMM dd, yyyy")
+                                    </small>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

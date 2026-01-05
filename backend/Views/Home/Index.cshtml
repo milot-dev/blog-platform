@@ -1,0 +1,56 @@
+﻿@model IEnumerable<BlogPlatform.DTOs.Post.PostSummaryDto>
+
+@{
+    ViewData["Title"] = "Blog Platform - Latest Posts";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <h1 class="text-center mb-4">Latest Posts</h1>
+
+            @if (Model != null && Model.Any())
+            {
+                foreach (var post in Model)
+                {
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h2 class="card-title">
+                                <a asp-controller="Post" asp-action="Details" asp-route-id="@post.Id" class="text-decoration-none">
+                                    @post.Title
+                                </a>
+                            </h2>
+
+                            @if (!string.IsNullOrEmpty(post.Excerpt))
+                            {
+                                <p class="card-text">@post.Excerpt</p>
+                            }
+
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <div class="text-muted small">
+                                    <span>By @post.AuthorName</span>
+                                    <span class="mx-2">•</span>
+                                    <span>In <a asp-controller="Category" asp-action="Details" asp-route-id="@post.CategoryId" class="text-decoration-none">@post.CategoryName</a></span>
+                                    <span class="mx-2">•</span>
+                                    <span>@post.CreatedAt.ToString("MMM dd, yyyy")</span>
+                                    @if (post.CommentsCount > 0)
+                                    {
+                                        <span class="mx-2">•</span>
+                                        <span>@post.CommentsCount comment(s)</span>
+                                    }
+                                </div>
+                                <a asp-controller="Post" asp-action="Details" asp-route-id="@post.Id" class="btn btn-primary btn-sm">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="text-center">
+                    <p class="lead">No posts available yet. <a asp-controller="Account" asp-action="Login">Login</a> to create your first post!</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>

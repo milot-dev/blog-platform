@@ -1,0 +1,107 @@
+@model IEnumerable<BlogPlatform.DTOs.Post.PostSummaryDto>
+
+@{
+    ViewData["Title"] = "Search Posts";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <h1 class="mb-4">Search Posts</h1>
+
+            <!-- Search Form -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <form asp-controller="Post" asp-action="Search" method="get" class="row g-3">
+                        <div class="col-md-4">
+                            <label for="Title" class="form-label">Title</label>
+                            <input type="text" class="form-control" id="Title" name="Title" value="@ViewBag.SearchDto?.Title" />
+                        </div>
+                        <div class="col-md-3">
+                            <label for="CategoryId" class="form-label">Category</label>
+                            <select class="form-select" id="CategoryId" name="CategoryId" asp-items="ViewBag.Categories">
+                                <option value="">All Categories</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="SortBy" class="form-label">Sort By</label>
+                            <select class="form-select" id="SortBy" name="SortBy">
+                                <option value="createdAt" selected="@(ViewBag.SearchDto?.SortBy == "createdAt")">Date</option>
+                                <option value="title" selected="@(ViewBag.SearchDto?.SortBy == "title")">Title</option>
+                                <option value="author" selected="@(ViewBag.SearchDto?.SortBy == "author")">Author</option>
+                                <option value="category" selected="@(ViewBag.SearchDto?.SortBy == "category")">Category</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="SortDirection" class="form-label">Order</label>
+                            <select class="form-select" id="SortDirection" name="SortDirection">
+                                <option value="desc" selected="@(ViewBag.SearchDto?.SortDirection != "asc")">Newest First</option>
+                                <option value="asc" selected="@(ViewBag.SearchDto?.SortDirection == "asc")">Oldest First</option>
+                            </select>
+                        </div>
+                        <div class="col-md-1">
+                            <label class="form-label">&nbsp;</label>
+                            <button type="submit" class="btn btn-primary w-100">Search</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Results -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3>Results (@ViewBag.TotalCount)</h3>
+            </div>
+
+            @if (Model != null && Model.Any())
+            {
+                foreach (var post in Model)
+                {
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <h4 class="card-title">
+                                        <a asp-controller="Post" asp-action="Details" asp-route-id="@post.Id" class="text-decoration-none">
+                                            @post.Title
+                                        </a>
+                                        @if (!post.IsPublished)
+                                        {
+                                            <span class="badge bg-warning ms-2">Draft</span>
+                                        }
+                                    </h4>
+
+                                    @if (!string.IsNullOrEmpty(post.Excerpt))
+                                    {
+                                        <p class="card-text">@post.Excerpt</p>
+                                    }
+
+                                    <div class="text-muted small">
+                                        <span>By @post.AuthorName</span>
+                                        <span class="mx-2">•</span>
+                                        <span>In <a asp-controller="Category" asp-action="Details" asp-route-id="@post.CategoryId" class="text-decoration-none">@post.CategoryName</a></span>
+                                        <span class="mx-2">•</span>
+                                        <span>@post.CreatedAt.ToString("MMM dd, yyyy")</span>
+                                        @if (post.CommentsCount > 0)
+                                        {
+                                            <span class="mx-2">•</span>
+                                            <span>@post.CommentsCount comment(s)</span>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <a asp-controller="Post" asp-action="Details" asp-route-id="@post.Id" class="btn btn-primary">Read More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="text-center">
+                    <p class="lead">No posts found matching your criteria.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>

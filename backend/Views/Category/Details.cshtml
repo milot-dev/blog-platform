@@ -1,0 +1,91 @@
+@model BlogPlatform.DTOs.Category.CategoryReadDto
+@using System.Collections.Generic
+@using BlogPlatform.DTOs.Post
+
+@{
+    ViewData["Title"] = Model.Name;
+    var posts = ViewBag.Posts as IEnumerable<PostSummaryDto> ?? new List<PostSummaryDto>();
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1>@Model.Name</h1>
+                    @if (!string.IsNullOrEmpty(Model.Description))
+                    {
+                        <p class="lead">@Model.Description</p>
+                    }
+                </div>
+                @if (User.IsInRole("Admin"))
+                {
+                    <div>
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary me-2">Edit Category</a>
+                        <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-inline"
+                              onsubmit="return confirm('Are you sure you want to delete this category?')">
+                            <button type="submit" class="btn btn-outline-danger">Delete Category</button>
+                        </form>
+                    </div>
+                }
+            </div>
+
+            <!-- Posts in this category -->
+            @if (posts.Any())
+            {
+                <h3 class="mb-3">Posts in @Model.Name</h3>
+
+                @foreach (var post in posts)
+                {
+                    if (post.IsPublished)
+                    {
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <h4 class="card-title">
+                                        <a asp-controller="Post" asp-action="Details" asp-route-id="@post.Id" class="text-decoration-none">
+                                            @post.Title
+                                        </a>
+                                    </h4>
+
+                                    @if (!string.IsNullOrEmpty(post.Excerpt))
+                                    {
+                                        <p class="card-text">@post.Excerpt</p>
+                                    }
+
+                                    <div class="text-muted small">
+                                        <span>By @post.AuthorName</span>
+                                        <span class="mx-2">•</span>
+                                        <span>@post.CreatedAt.ToString("MMM dd, yyyy")</span>
+                                        @if (post.CommentsCount > 0)
+                                        {
+                                            <span class="mx-2">•</span>
+                                            <span>@post.CommentsCount comment(s)</span>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <a asp-controller="Post" asp-action="Details" asp-route-id="@post.Id" class="btn btn-primary">Read More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    }
+                }
+            }
+            else
+            {
+                <div class="text-center">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">No posts yet</h5>
+                            <p class="card-text">No posts have been published in this category yet.</p>
+                            <a asp-controller="Post" asp-action="Create" class="btn btn-primary">Create First Post</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

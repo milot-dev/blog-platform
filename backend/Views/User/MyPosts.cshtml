@@ -1,0 +1,87 @@
+@model IEnumerable<BlogPlatform.DTOs.Post.PostSummaryDto>
+
+@{
+    ViewData["Title"] = "My Posts";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1>My Posts</h1>
+                <a asp-controller="Post" asp-action="Create" class="btn btn-primary">Create New Post</a>
+            </div>
+
+            @if (Model != null && Model.Any())
+            {
+                foreach (var post in Model)
+                {
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <h4 class="card-title">
+                                        <a asp-controller="Post" asp-action="Details" asp-route-id="@post.Id" class="text-decoration-none">
+                                            @post.Title
+                                        </a>
+                                        @if (!post.IsPublished)
+                                        {
+                                            <span class="badge bg-warning ms-2">Draft</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-success ms-2">Published</span>
+                                        }
+                                    </h4>
+
+                                    @if (!string.IsNullOrEmpty(post.Excerpt))
+                                    {
+                                        <p class="card-text">@post.Excerpt</p>
+                                    }
+
+                                    <div class="text-muted small">
+                                        <span>Category: <a asp-controller="Category" asp-action="Details" asp-route-id="@post.CategoryId" class="text-decoration-none">@post.CategoryName</a></span>
+                                        <span class="mx-2">•</span>
+                                        <span>Created: @post.CreatedAt.ToString("MMM dd, yyyy")</span>
+                                        @if (post.UpdatedAt > post.CreatedAt)
+                                        {
+                                            <span class="mx-2">•</span>
+                                            <span>Updated: @post.UpdatedAt.ToString("MMM dd, yyyy")</span>
+                                        }
+                                        @if (post.CommentsCount > 0)
+                                        {
+                                            <span class="mx-2">•</span>
+                                            <span>@post.CommentsCount comment(s)</span>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <div class="btn-group" role="group">
+                                        <a asp-controller="Post" asp-action="Details" asp-route-id="@post.Id" class="btn btn-outline-primary btn-sm">View</a>
+                                        <a asp-controller="Post" asp-action="Edit" asp-route-id="@post.Id" class="btn btn-outline-secondary btn-sm">Edit</a>
+                                        <form asp-controller="Post" asp-action="Delete" asp-route-id="@post.Id" method="post" class="d-inline"
+                                              onsubmit="return confirm('Are you sure you want to delete this post?')">
+                                            <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="text-center">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">No posts yet</h5>
+                            <p class="card-text">You haven't created any posts yet. Start writing your first post!</p>
+                            <a asp-controller="Post" asp-action="Create" class="btn btn-primary">Create Your First Post</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

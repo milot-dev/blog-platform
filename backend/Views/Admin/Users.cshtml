@@ -1,0 +1,109 @@
+@model IEnumerable<BlogPlatform.DTOs.User.UserReadDto>
+
+@{
+    ViewData["Title"] = "Manage Users";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <h1 class="mb-4">Manage Users</h1>
+
+            @if (Model != null && Model.Any())
+            {
+                <div class="card">
+                    <div class="card-header">
+                        <h5>All Users (@Model.Count())</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Username</th>
+                                        <th>Email</th>
+                                        <th>Name</th>
+                                        <th>Role</th>
+                                        <th>Status</th>
+                                        <th>Joined</th>
+                                        <th>Posts</th>
+                                        <th>Comments</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var user in Model)
+                                    {
+                                        <tr>
+                                            <td>@user.UserName</td>
+                                            <td>@user.Email</td>
+                                            <td>@user.FullName</td>
+                                            <td>
+                                                @foreach (var role in user.Roles)
+                                                {
+                                                    <span class="badge bg-secondary me-1">@role</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (user.IsActive)
+                                                {
+                                                    <span class="badge bg-success">Active</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-danger">Inactive</span>
+                                                }
+                                            </td>
+                                            <td>@user.CreatedAt.ToString("MMM dd, yyyy")</td>
+                                            <td>
+                                                <span class="badge bg-primary">@user.PostsCount</span>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-info">@user.CommentsCount</span>
+                                            </td>
+                                            <td>
+                                                @if (user.IsActive && user.Roles.Contains("User"))
+                                                {
+                                                    <form asp-action="DeactivateUser" asp-route-id="@user.Id" method="post" class="d-inline me-1">
+                                                        <button type="submit" class="btn btn-sm btn-outline-warning"
+                                                                onclick="return confirm('Are you sure you want to deactivate this user?')">
+                                                            Deactivate
+                                                        </button>
+                                                    </form>
+                                                }
+                                                else if (!user.IsActive && user.Roles.Contains("User"))
+                                                {
+                                                    <form asp-action="ActivateUser" asp-route-id="@user.Id" method="post" class="d-inline">
+                                                        <button type="submit" class="btn btn-sm btn-outline-success"
+                                                                onclick="return confirm('Are you sure you want to activate this user?')">
+                                                            Activate
+                                                        </button>
+                                                    </form>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="text-center">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">No users found</h5>
+                            <p class="card-text">No users have registered yet.</p>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <div class="mt-3">
+                <a asp-action="Dashboard" class="btn btn-secondary">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</div>
